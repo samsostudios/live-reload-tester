@@ -1,7 +1,7 @@
 {
   "version": 3,
   "sources": ["../bin/live-reload.js", "../src/index.ts"],
-  "sourcesContent": ["new EventSource(`http://localhost:${SERVE_PORT}/esbuild`).addEventListener('change', () =>\r\n  location.reload()\r\n);\r\n", "window.Webflow ||= [];\nwindow.Webflow.push(() => {\n  console.log('/// mainJS ///');\n});\n"],
-  "mappings": ";;;AAAA,MAAI,YAAY,oBAAoB,GAAU,UAAU,EAAE;AAAA,IAAiB;AAAA,IAAU,MACnF,SAAS,OAAO;AAAA,EAClB;;;ACFA,SAAO,YAAY,CAAC;AACpB,SAAO,QAAQ,KAAK,MAAM;AACxB,YAAQ,IAAI,gBAAgB;AAAA,EAC9B,CAAC;",
+  "sourcesContent": ["// This file is injected into every entry in dev.\r\nif (typeof EventSource !== 'undefined') {\r\n  try {\r\n    const sse = new EventSource('/esbuild');\r\n    sse.addEventListener('change', () => location.reload());\r\n  } catch (e) {\r\n    console.warn('[live-reload] EventSource failed:', e);\r\n  }\r\n}\r\n", "window.Webflow ||= [];\r\nwindow.Webflow.push(() => {\r\n  console.log('/// mainJS ///');\r\n\r\n  const color = document.querySelector('.color') as HTMLElement;\r\n  const text = document.querySelector('.text') as HTMLElement;\r\n\r\n  color.style.backgroundColor = 'pink';\r\n  text.innerHTML = 'Hello World';\r\n});\r\n"],
+  "mappings": ";;;AACA,MAAI,OAAO,gBAAgB,aAAa;AACtC,QAAI;AACF,YAAM,MAAM,IAAI,YAAY,UAAU;AACtC,UAAI,iBAAiB,UAAU,MAAM,SAAS,OAAO,CAAC;AAAA,IACxD,SAAS,GAAG;AACV,cAAQ,KAAK,qCAAqC,CAAC;AAAA,IACrD;AAAA,EACF;;;ACRA,SAAO,YAAY,CAAC;AACpB,SAAO,QAAQ,KAAK,MAAM;AACxB,YAAQ,IAAI,gBAAgB;AAE5B,UAAM,QAAQ,SAAS,cAAc,QAAQ;AAC7C,UAAM,OAAO,SAAS,cAAc,OAAO;AAE3C,UAAM,MAAM,kBAAkB;AAC9B,SAAK,YAAY;AAAA,EACnB,CAAC;",
   "names": []
 }
